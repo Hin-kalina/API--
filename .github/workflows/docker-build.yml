@@ -69,8 +69,9 @@ jobs:
           context: .
           load: true
           tags: ghcr.io/hin-kalina/calc-api:${{ needs.release.outputs.new_release_version }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          no-cache: true
+          # cache-from: type=gha
+          # cache-to: type=gha,mode=max
 
       
       - name: Run Trivy vulnerability scanner
