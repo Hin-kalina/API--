@@ -9,7 +9,7 @@
 2. Запустить контейнер:
    docker run -d --name calc-api -p 8000:8000 calc-api:1.0.0
 
-## Документация API
+## Документация API 
 
 http://localhost:8000/docs
 
