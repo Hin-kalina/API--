@@ -20,13 +20,21 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          pip install bandit pip-audit semgrep
+          pip install bandit pip-audit
           
       - name: Run Bandit (SAST)
         run: bandit -r Api_calc.py
         
       - name: Run Semgrep (SAST)
-        run: semgrep scan --config .semgrep.yml || true
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" -w /src \
+            semgrep/semgrep semgrep ci --config .semgrep.yml --sarif > semgrep.sarif
+        continue-on-error: true
+
+      - name: Upload Semgrep results
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: semgrep.sarif
         
       - name: Run pip-audit (Dependencies)
         run: pip-audit -r requirements.txt || true
