@@ -5,7 +5,7 @@
 ## Запуск в Docker
 
 1. Собрать образ:
-   docker build -t calc-api:1.0.0 .
+   docker build -t calc-api:1.0.0 . 
 2. Запустить контейнер:
    docker run -d --name calc-api -p 8000:8000 calc-api:1.0.0
 
