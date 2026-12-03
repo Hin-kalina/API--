@@ -1,12 +1,14 @@
-FROM python:3.12-slim-bookworm
+FROM python:3.12-alpine
 
-RUN pip install --upgrade pip==26.1.2
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache gcc musl-dev libffi-dev
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /app
+
+# Обновляем pip до актуальной версии
+RUN pip install --upgrade pip
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
