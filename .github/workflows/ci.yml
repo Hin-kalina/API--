@@ -40,7 +40,14 @@ jobs:
         run: pip-audit -r requirements.txt || true
         
       - name: Build Docker image
-        run: docker build -t calc-api:test .
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          load: true
+          tags: ghcr.io/hin-kalina/calc-api:${{ needs.release.outputs.new_release_version }}
+          no-cache: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
         
       - name: Run Trivy (Container Scan)
         uses: aquasecurity/trivy-action@master
