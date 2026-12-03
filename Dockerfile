@@ -1,5 +1,6 @@
 FROM python:3.12-slim-bookworm
 
+RUN pip install --upgrade pip==26.1.2
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
