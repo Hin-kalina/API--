@@ -52,12 +52,13 @@ jobs:
       - name: Run Trivy (Container Scan)
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: 'calc-api:test'
-          format: 'table'
-          exit-code: '0'
-          ignore-unfixed: true
-          vuln-type: 'os,library'
-          severity: 'CRITICAL,HIGH'
+        image-ref: 'calc-api:test'
+        format: 'table'
+        exit-code: '0'
+        ignore-unfixed: true
+        vuln-type: 'os,library'
+        severity: 'CRITICAL,HIGH'
+        cache: false   
           
       - name: Upload Security Reports as Artifacts
         uses: actions/upload-artifact@v4
