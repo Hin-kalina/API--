@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from typing import Literal
 from pydantic import BaseModel
 
 app = FastAPI(
@@ -10,7 +11,7 @@ app = FastAPI(
 class CalculationRequest(BaseModel):
     a: float
     b: float
-    operation: str  
+    operation: Literal["add", "subtract", "multiply", "divide"]  
 
 @app.post("/calculate", tags=["Вычисления"])
 async def calculate(request: CalculationRequest):
