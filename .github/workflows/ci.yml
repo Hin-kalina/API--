@@ -83,7 +83,9 @@ jobs:
         with:
           context: .
           load: true
-          tags: ghcr.io/hin-kalina/calc-api:${{ needs.release.outputs.new_release_version }}
+          tags: |
+            ghcr.io/hin-kalina/calc-api:${{ needs.release.outputs.new_release_version }}
+            calc-api:test
           no-cache: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
